@@ -25,7 +25,7 @@ if [[ "${bump}" == auto ]]; then
     elif [[ "$(upstream 1,2 <<< "${old}")" != "$(upstream 1,2 <<< "${new}")" ]]; then
         bump=minor
     else
-        bump=patch
+        bump="patch"
     fi
 fi
 
