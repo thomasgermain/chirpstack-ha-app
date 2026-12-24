@@ -1,0 +1,58 @@
+---
+name: ChirpStack
+# Set by the Release workflow. Do not edit it by hand (see AGENTS.md).
+version: "1.0.0"
+slug: chirpstack
+description: >-
+  ChirpStack v4 LoRaWAN Network Server (SQLite) with Gateway Bridge
+  (Semtech UDP + Basic Station), Redis and the device-profile catalog.
+url: https://github.com/thomasgermain/chirpstack-ha-app
+image: ghcr.io/thomasgermain/chirpstack-ha-app
+arch:
+  - amd64
+  - aarch64
+init: false
+# Hot backup: the app keeps running. See "Data and backups" in AGENTS.md.
+backup_pre: /backup-pre.sh
+backup_post: rm -f /data/backup.sqlite
+backup_exclude:
+  - .live
+  - temp-*.rdb
+# Only used by the custom_config option.
+map:
+  - app_config:rw
+services:
+  - mqtt:need
+ingress: true
+panel_icon: mdi:radio-tower
+ports:
+  # null: closed by default. The sidebar and Home Assistant integrations use the
+  # internal network, so they do not need 8080. Only Basic Station needs 3001.
+  8080/tcp: null
+  1700/udp: 1700
+  3001/tcp: null
+ports_description:
+  8080/tcp: ChirpStack API (gRPC / gRPC-web) and web UI
+  1700/udp: Gateway Bridge - Semtech UDP packet forwarder
+  3001/tcp: Gateway Bridge - LoRa Basics Station (websocket)
+options:
+  log_level: info
+  region: eu868
+  net_id: "000000"
+  gateway_bridge_udp: true
+  gateway_bridge_basic_station: true
+  import_device_profiles: true
+  device_profiles_repository: https://github.com/chirpstack/chirpstack-device-profiles.git
+  device_profiles_ref: ""
+  custom_config: false
+schema:
+  log_level: list(trace|debug|info|warn|error)
+  region: list(as923|as923_2|as923_3|as923_4|au915_0|au915_1|au915_2|au915_3|au915_4|au915_5|au915_6|au915_7|cn470_0|cn470_1|cn470_2|cn470_3|cn470_4|cn470_5|cn470_6|cn470_7|cn470_8|cn470_9|cn470_10|cn470_11|cn779|eu433|eu868|in865|ism2400|kr920|ru864|us915_0|us915_1|us915_2|us915_3|us915_4|us915_5|us915_6|us915_7)
+  net_id: match(^[0-9a-fA-F]{6}$)
+  api_secret: password?
+  gateway_bridge_udp: bool
+  gateway_bridge_basic_station: bool
+  import_device_profiles: bool
+  device_profiles_repository: str
+  device_profiles_ref: str?
+  custom_config: bool

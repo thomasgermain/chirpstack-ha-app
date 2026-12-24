@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "matchPackageNames": ["chirpstack/chirpstack-sqlite"],
+      "commitMessageTopic": "ChirpStack"
+    },
+    {
+      "matchPackageNames": ["chirpstack/chirpstack-gateway-bridge"],
+      "commitMessageTopic": "ChirpStack Gateway Bridge"
+    },
+    {
+      "matchPackageNames": ["ghcr.io/home-assistant/base"],
+      "commitMessageTopic": "Home Assistant base image"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    }
+  ]
+}

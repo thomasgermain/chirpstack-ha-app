@@ -1,0 +1,27 @@
+---
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Home Assistant app linter
+        uses: frenck/action-addon-linter@v2.21
+        with:
+          path: ./chirpstack
+      - name: Hadolint
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: chirpstack/Dockerfile
+      - name: ShellCheck
+        run: shellcheck -s bash chirpstack/*.sh .github/scripts/*.sh

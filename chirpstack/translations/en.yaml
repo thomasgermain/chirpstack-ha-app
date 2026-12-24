@@ -1,0 +1,46 @@
+---
+configuration:
+  log_level:
+    name: Log level
+    description: Log level of ChirpStack and the Gateway Bridges.
+  region:
+    name: Region
+    description: >-
+      LoRaWAN region (ChirpStack region id). Also sets the MQTT topic prefix
+      used between the Gateway Bridges and ChirpStack.
+  net_id:
+    name: NetID
+    description: LoRaWAN NetID (6 hex digits). Keep 000000 for a private network.
+  api_secret:
+    name: API secret
+    description: >-
+      Secret used to sign UI sessions and API keys. Leave empty to use a
+      random secret generated once and kept in the app data. Changing it
+      invalidates every existing API key.
+  gateway_bridge_udp:
+    name: Gateway Bridge - Semtech UDP
+    description: Accept gateways using the Semtech UDP packet forwarder (UDP 1700).
+  gateway_bridge_basic_station:
+    name: Gateway Bridge - Basic Station
+    description: Accept gateways using LoRa Basics Station (websocket). Also open port 3001 in the Network section.
+  import_device_profiles:
+    name: Import device-profile catalog
+    description: >-
+      Clone the device-profile repository and import it into ChirpStack at
+      every start.
+  device_profiles_repository:
+    name: Device-profile repository
+    description: Git URL of the device-profile repository to import.
+  device_profiles_ref:
+    name: Device-profile ref
+    description: Branch, tag or commit to import. Empty = default branch.
+  custom_config:
+    name: Custom configuration
+    description: >-
+      Advanced. Copy the generated configuration once to the configuration
+      folder of the app, then use these files as they are. The region, NetID,
+      log level, API secret and MQTT settings are then ignored.
+network:
+  8080/tcp: ChirpStack API (gRPC / gRPC-web) and web UI
+  1700/udp: Gateway Bridge - Semtech UDP packet forwarder
+  3001/tcp: Gateway Bridge - LoRa Basics Station

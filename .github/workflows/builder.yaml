@@ -1,0 +1,63 @@
+---
+# Pull requests and pushes to main: test the build, publish nothing.
+# Called by release.yaml with a version: build and publish the images.
+name: Builder
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+
+jobs:
+  build:
+    name: Build ${{ matrix.arch }}
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      id-token: write # Cosign signature
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            os: ubuntu-24.04
+          - arch: aarch64
+            os: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: home-assistant/builder/actions/build-image@2026.09.0
+        with:
+          arch: ${{ matrix.arch }}
+          context: ./chirpstack
+          image: ghcr.io/${{ github.repository_owner }}/${{ matrix.arch }}-chirpstack-ha-app
+          image-tags: |
+            ${{ inputs.version || 'test' }}
+            latest
+          version: ${{ inputs.version || 'test' }}
+          push: ${{ inputs.version != '' }}
+          container-registry-password: ${{ secrets.GITHUB_TOKEN }}
+
+  manifest:
+    name: Publish multi-arch image
+    if: inputs.version != ''
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      id-token: write # Cosign signature
+      packages: write
+    steps:
+      - uses: home-assistant/builder/actions/publish-multi-arch-manifest@2026.09.0
+        with:
+          architectures: '["amd64", "aarch64"]'
+          image-name: chirpstack-ha-app
+          image-tags: |
+            ${{ inputs.version }}
+            latest
+          container-registry-password: ${{ secrets.GITHUB_TOKEN }}

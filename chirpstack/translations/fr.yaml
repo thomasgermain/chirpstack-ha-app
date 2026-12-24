@@ -1,0 +1,47 @@
+---
+configuration:
+  log_level:
+    name: Niveau de journalisation
+    description: Niveau de journalisation de ChirpStack et des Gateway Bridges.
+  region:
+    name: Région
+    description: >-
+      Région LoRaWAN (identifiant de région ChirpStack). Sert aussi de préfixe
+      des topics MQTT entre les Gateway Bridges et ChirpStack.
+  net_id:
+    name: NetID
+    description: NetID LoRaWAN (6 chiffres hexadécimaux). 000000 pour un réseau privé.
+  api_secret:
+    name: Secret de l'API
+    description: >-
+      Secret qui signe les sessions de l'interface et les clés d'API. Laisser
+      vide pour utiliser un secret aléatoire généré une fois et conservé dans
+      les données de l'app. Le changer invalide toutes les clés d'API.
+  gateway_bridge_udp:
+    name: Gateway Bridge - Semtech UDP
+    description: Accepter les passerelles en Semtech UDP packet forwarder (UDP 1700).
+  gateway_bridge_basic_station:
+    name: Gateway Bridge - Basic Station
+    description: Accepter les passerelles en LoRa Basics Station (websocket). Ouvrir aussi le port 3001 dans la section Réseau.
+  import_device_profiles:
+    name: Importer le catalogue de profils
+    description: >-
+      Cloner le dépôt de profils d'appareils et l'importer dans ChirpStack à
+      chaque démarrage.
+  device_profiles_repository:
+    name: Dépôt des profils
+    description: URL git du dépôt de profils d'appareils à importer.
+  device_profiles_ref:
+    name: Référence des profils
+    description: Branche, tag ou commit à importer. Vide = branche par défaut.
+  custom_config:
+    name: Configuration personnalisée
+    description: >-
+      Avancé. Copie une fois la configuration générée dans le dossier de
+      configuration de l'app, puis utilise ces fichiers tels quels. La région,
+      le NetID, le niveau de journalisation, le secret de l'API et les
+      paramètres MQTT sont alors ignorés.
+network:
+  8080/tcp: API ChirpStack (gRPC / gRPC-web) et interface web
+  1700/udp: Gateway Bridge - Semtech UDP packet forwarder
+  3001/tcp: Gateway Bridge - LoRa Basics Station
