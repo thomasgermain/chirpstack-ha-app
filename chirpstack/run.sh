@@ -217,8 +217,7 @@ esac
 
 if bashio::config.true 'gateway_bridge_udp'; then
     bashio::log.info "Starting Gateway Bridge (Semtech UDP, port 1700)"
-    INTEGRATION__MQTT__AUTH__GENERIC__CLIENT_ID="chirpstack-gwb-udp" \
-        chirpstack-gateway-bridge -c "${conf}/chirpstack-gateway-bridge/chirpstack-gateway-bridge.toml" &
+    chirpstack-gateway-bridge -c "${conf}/chirpstack-gateway-bridge/chirpstack-gateway-bridge.toml" &
     pids+=($!)
 fi
 
@@ -226,8 +225,7 @@ if bashio::config.true 'gateway_bridge_basic_station'; then
     file="${conf}/chirpstack-gateway-bridge/chirpstack-gateway-bridge-basicstation.toml"
     if [[ -f "${file}" ]]; then
         bashio::log.info "Starting Gateway Bridge (Basic Station, port 3001)"
-        INTEGRATION__MQTT__AUTH__GENERIC__CLIENT_ID="chirpstack-gwb-basicstation" \
-            chirpstack-gateway-bridge -c "${file}" &
+        chirpstack-gateway-bridge -c "${file}" &
         pids+=($!)
     else
         bashio::log.warning "Basic Station is not available for region ${region}"
