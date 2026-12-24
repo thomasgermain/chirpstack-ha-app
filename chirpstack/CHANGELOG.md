@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.0.0
+## 1.0.0-beta.1
 
-- First release.
+- First beta release.
 - ChirpStack 4.20.2 (SQLite build), ChirpStack Gateway Bridge 4.1.1,
   Home Assistant base image 3.23 (Alpine), Redis from Alpine.
 - Semtech UDP (1700/udp) and Basic Station (3001/tcp) Gateway Bridges.

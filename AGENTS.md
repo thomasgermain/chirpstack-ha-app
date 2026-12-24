@@ -12,7 +12,8 @@ Assistant app repository with one app, in `chirpstack/`.
 - When you change an option or a port, update both `en.yaml` and `fr.yaml`.
 - Keep it simple. Add an option, a script or a dependency only when it is
   really needed. Prefer to remove code.
-- Do not edit `version` in `chirpstack/config.yaml`: the Release workflow sets it.
+- Do not edit `version` in `chirpstack/config.yaml`: the Release workflow sets it
+  (only exception: a beta, see "Release").
 - Never change the `slug`, or move files out of `/data`, without a migration:
   users would lose their data.
 - Never log or commit secrets (MQTT password, API secret).
@@ -124,6 +125,12 @@ before the release: the workflow keeps it.
 If the workflow fails before step 3, nothing changed for the users: run it again.
 Release soon after merging a change in `config.yaml`, because Home Assistant
 reads this file directly from `main`.
+
+### Beta before the first stable release
+
+The first version is a beta, `1.0.0-beta.1`. The next release is `1.0.0`. For
+another beta, first change `version` in `config.yaml` by hand to `1.0.0-beta.2`.
+Do not make betas after `1.0.0`: Home Assistant would offer them to all users.
 
 ### First setup on GitHub
 

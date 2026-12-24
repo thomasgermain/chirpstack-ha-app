@@ -2,7 +2,8 @@
 # Usage: next-version.sh [auto|patch|minor|major]
 # Print the version of the next release. "auto" (default) follows the biggest
 # change of ChirpStack or the Gateway Bridge since the last release: major,
-# minor, or else patch. The first release uses the version in config.yaml.
+# minor, or else patch. Before the first stable release, use the version in
+# config.yaml, or without "-beta.N" if this beta is already released.
 set -euo pipefail
 
 bump=${1:-auto}
@@ -12,8 +13,13 @@ upstream() {
     sed -n 's|^FROM chirpstack/[a-z-]*:\([0-9.]*\) .*|\1|p' | cut -d. -f"$1"
 }
 
-if ! last=$(git describe --tags --abbrev=0 2>/dev/null); then
-    sed -n 's|^version: "\(.*\)"|\1|p' chirpstack/config.yaml
+# Last stable release: a beta has a "-" in its version.
+if ! last=$(git describe --tags --abbrev=0 --exclude '*-*' 2>/dev/null); then
+    version=$(sed -n 's|^version: "\(.*\)"|\1|p' chirpstack/config.yaml)
+    if git rev-parse -q --verify "refs/tags/${version}" > /dev/null; then
+        version=${version%%-*}
+    fi
+    echo "${version}"
     exit 0
 fi
 

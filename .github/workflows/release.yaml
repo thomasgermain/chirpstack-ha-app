@@ -67,8 +67,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Release $VERSION"
+          # The first release changes nothing: its version is already in config.yaml.
+          git commit --allow-empty -am "Release $VERSION"
           git tag "$VERSION"
           git push --atomic origin HEAD:main "refs/tags/$VERSION"
       - name: Create GitHub release
-        run: gh release create "$VERSION" --verify-tag --notes-file "$RUNNER_TEMP/notes.md"
+        run: |
+          gh release create "$VERSION" --verify-tag --notes-file "$RUNNER_TEMP/notes.md" \
+            --prerelease="$([[ "$VERSION" == *-* ]] && echo true || echo false)"
