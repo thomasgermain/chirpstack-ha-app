@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0
+
+- Fix MQTT client ID warning of the Gateway Bridge
+- Contains ChirpStack 4.20.2.
+- Contains ChirpStack Gateway Bridge 4.1.1.
+
 ## 1.0.0-beta.1
 
 - First beta release.

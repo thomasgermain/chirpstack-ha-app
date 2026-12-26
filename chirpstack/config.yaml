@@ -1,7 +1,7 @@
 ---
 name: ChirpStack
 # Set by the Release workflow. Do not edit it by hand (see AGENTS.md).
-version: "1.0.0-beta.1"
+version: "1.0.0"
 slug: chirpstack
 description: >-
   ChirpStack v4 LoRaWAN Network Server (SQLite) with Gateway Bridge
